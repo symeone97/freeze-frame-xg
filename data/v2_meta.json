@@ -1,0 +1,192 @@
+{
+ "geo_cols": [
+  "distance",
+  "angle",
+  "log_distance",
+  "dist_to_goal_line",
+  "lateral_offset",
+  "frame_missing"
+ ],
+ "phys_cols": [
+  "nearest_def_dist",
+  "n_def_within_1m",
+  "n_def_within_2m",
+  "n_def_within_3m",
+  "n_def_within_5m",
+  "n_def_in_cone",
+  "n_mates_in_cone",
+  "nearest_mate_dist",
+  "has_keeper",
+  "gk_dist_to_goal_line",
+  "gk_dist_to_shooter",
+  "gk_offset_from_line",
+  "gk_in_cone",
+  "open_goal_frac_def",
+  "open_goal_frac_all",
+  "gk_beat_frac",
+  "physics_xg",
+  "physics_best_target",
+  "visible_goal_frac",
+  "n_players_in_frame",
+  "frame_missing"
+ ],
+ "ctx_cols": [
+  "body_part=Head",
+  "body_part=Left Foot",
+  "body_part=Other",
+  "body_part=Right Foot",
+  "shot_type=Corner",
+  "shot_type=Free Kick",
+  "shot_type=Kick Off",
+  "shot_type=Open Play",
+  "technique=Backheel",
+  "technique=Diving Header",
+  "technique=Half Volley",
+  "technique=Lob",
+  "technique=Normal",
+  "technique=Overhead Kick",
+  "technique=Volley",
+  "play_pattern=From Corner",
+  "play_pattern=From Counter",
+  "play_pattern=From Free Kick",
+  "play_pattern=From Goal Kick",
+  "play_pattern=From Keeper",
+  "play_pattern=From Kick Off",
+  "play_pattern=From Throw In",
+  "play_pattern=Other",
+  "play_pattern=Regular Play",
+  "assist_type=Corner",
+  "assist_type=Free Kick",
+  "assist_type=Goal Kick",
+  "assist_type=Interception",
+  "assist_type=Kick Off",
+  "assist_type=NA",
+  "assist_type=Recovery",
+  "assist_type=Throw-in",
+  "assist_height=Ground Pass",
+  "assist_height=High Pass",
+  "assist_height=Low Pass",
+  "assist_height=NA",
+  "gender=female",
+  "gender=male",
+  "first_time",
+  "one_on_one",
+  "open_goal",
+  "follows_dribble",
+  "aerial_won",
+  "under_pressure",
+  "has_assist",
+  "assist_cross",
+  "assist_through_ball",
+  "assist_cut_back"
+ ],
+ "flip_swap": [
+  1,
+  3
+ ],
+ "geo_stats": {
+  "distance": [
+   17.461075375784866,
+   7.999654977504652
+  ],
+  "angle": [
+   0.44614286733238895,
+   0.2791674561878906
+  ],
+  "log_distance": [
+   2.742121694693141,
+   0.512363450112918
+  ],
+  "dist_to_goal_line": [
+   14.924287241423464,
+   8.05771932908366
+  ],
+  "lateral_offset": [
+   7.350007024573485,
+   5.215384897080043
+  ]
+ },
+ "phys_stats": {
+  "nearest_def_dist": [
+   2.7536843018726245,
+   2.178169788105744
+  ],
+  "n_def_within_1m": [
+   0.15394356777984888,
+   0.39442969228189123
+  ],
+  "n_def_within_2m": [
+   0.581525064386232,
+   0.7204597030125007
+  ],
+  "n_def_within_3m": [
+   1.032940138590475,
+   0.9419288240044219
+  ],
+  "n_def_within_5m": [
+   1.8887576658745855,
+   1.322519615144778
+  ],
+  "n_def_in_cone": [
+   0.8188078942500605,
+   1.0227268870594874
+  ],
+  "n_mates_in_cone": [
+   0.18866233156419415,
+   0.4785076890653874
+  ],
+  "nearest_mate_dist": [
+   7.299101531827183,
+   4.1540761985007935
+  ],
+  "has_keeper": [
+   0.9989897408898818,
+   0.031768740096343076
+  ],
+  "gk_dist_to_goal_line": [
+   2.179286571330898,
+   2.0328776277165996
+  ],
+  "gk_dist_to_shooter": [
+   14.76171224136094,
+   8.14036067797859
+  ],
+  "gk_offset_from_line": [
+   0.6787178844540015,
+   0.8486959893517124
+  ],
+  "gk_in_cone": [
+   0.9594188875766587,
+   0.1973191317174299
+  ],
+  "open_goal_frac_def": [
+   0.5737305444466841,
+   0.33876219480386466
+  ],
+  "open_goal_frac_all": [
+   0.5465449822716121,
+   0.35130396714036877
+  ],
+  "gk_beat_frac": [
+   0.2237724142426521,
+   0.24497385106739641
+  ],
+  "physics_xg": [
+   0.14808135775938117,
+   0.2132071925557922
+  ],
+  "physics_best_target": [
+   0.3510189406388416,
+   0.3359623185014285
+  ],
+  "visible_goal_frac": [
+   0.4928688987227099,
+   0.2964299456071179
+  ],
+  "n_players_in_frame": [
+   13.080280026750524,
+   3.612886342409886
+  ]
+ },
+ "max_tokens": 23
+}

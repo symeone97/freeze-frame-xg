@@ -1,0 +1,19 @@
+{
+  "model": "wy_gbm_ctx",
+  "features": [
+    "distance",
+    "angle",
+    "log_distance",
+    "dist_to_goal_line",
+    "lateral_offset",
+    "is_head",
+    "is_free_kick",
+    "from_counter",
+    "assist_cross",
+    "assist_corner",
+    "assist_through_ball"
+  ],
+  "trained_on": "Wyscout public data 2017/18 + Euro 2016, minus WC 2018 and Barcelona La Liga 2017/18",
+  "licence": "CC BY 4.0 (Pappalardo et al. 2019, Scientific Data 6:236; figshare 10.6084/m9.figshare.c.4415000.v5)",
+  "statsbomb_data_used_for_training": false
+}

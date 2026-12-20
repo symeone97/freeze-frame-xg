@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="512" height="512">
+  <!-- xG what-if mark: drawing frame, goal, and the shooting angle (orange). Same as web/index.html. -->
+  <rect x="1" y="1" width="22" height="22" fill="none" stroke="#14140f" stroke-width="1.5"/>
+  <path d="M5 17V7h14v10" fill="none" stroke="#14140f" stroke-width="1.5"/>
+  <path d="M12 21 L9 7 L15 7 Z" fill="#ff5a1f" fill-opacity=".3" stroke="#ff5a1f" stroke-width="1"/>
+</svg>

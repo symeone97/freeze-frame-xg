@@ -1,0 +1,10 @@
+# Core dependencies for the xG research pipeline and interactive What-If app
+numpy>=2.0
+pandas>=2.2
+pyarrow>=18.0
+scikit-learn>=1.5
+scipy>=1.14
+matplotlib>=3.9
+requests>=2.32
+lightgbm>=4.5
+torch>=2.5
