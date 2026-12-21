@@ -3,6 +3,7 @@
 An open-research expected-goals (xG) engine that predicts `P(goal)` from shot geometry,
 every visible player's position at the moment of the shot (freeze frames), and shot context.
 
+- **Preprint / Technical Paper (DOI):** https://doi.org/10.5281/zenodo.25487798
 - **Interactive What-If Demo (non-commercial):** https://huggingface.co/spaces/asymeonidis/freeze-frame-xg-whatif
 
 ## Key Results (Test Set: 14,805 non-penalty shots, 593 unseen matches)
