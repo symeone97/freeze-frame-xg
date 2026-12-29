@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # src/: so this file also runs on its own
-from model.features import context, freeze_frame_features, geometry
+from model.features import context, freeze_frame_features, geometry, modelled
 from model.train_v1 import fit_gbm
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +23,7 @@ def is_wc22(df):
 def main():
     shots = pd.read_parquet(DATA / "shots.parquet")
     ff = pd.read_parquet(DATA / "freeze_frames.parquet")
-    df = shots[(shots.shot_type != "Penalty") & ~is_wc22(shots)].reset_index(drop=True)
+    df = shots[modelled(shots) & ~is_wc22(shots)].reset_index(drop=True)
     X = pd.concat([geometry(df), context(df), freeze_frame_features(df, ff)], axis=1)
     m = fit_gbm(X, df.is_goal.values, df.split.values)
     m.save_model(str(MODELS / "xg_v1_noWC22.txt"), num_iteration=m.best_iteration)

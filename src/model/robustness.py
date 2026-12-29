@@ -31,7 +31,7 @@ from sklearn.linear_model import LogisticRegression
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # src/: so this file also runs on its own
 from model.baseline import scores
 from model.eval_v2 import bootstrap
-from model.features import context, freeze_frame_features, geometry
+from model.features import context, freeze_frame_features, geometry, modelled
 from model.train_v1 import PARAMS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -63,7 +63,7 @@ def era(season):
 def main():
     shots = pd.read_parquet(DATA / "shots.parquet")
     ff = pd.read_parquet(DATA / "freeze_frames.parquet")
-    df = shots[shots.shot_type != "Penalty"].reset_index(drop=True)
+    df = shots[modelled(shots)].reset_index(drop=True)
     X = pd.concat([geometry(df), context(df), freeze_frame_features(df, ff)], axis=1)
     y = df.is_goal.values.astype(float)
     df["fold"] = assign_folds(df)
@@ -151,7 +151,7 @@ def main():
          "sd": float(np.std(gains, ddof=1)), "min": min(gains), "max": max(gains)},
          "subgroups": S.to_dict("records")}, indent=2))
     lines = ["# Robustness: grouped 5-fold cross-validation (v1 vs StatsBomb xG)", "",
-             f"All {len(df):,} non-penalty shots get an out-of-fold prediction. Gain = StatsBomb log loss minus v1 "
+             f"All {len(df):,} shots (no penalties, no direct corners) get an out-of-fold prediction. Gain = StatsBomb log loss minus v1 "
              "log loss (positive = v1 better), 95% match-bootstrap CI.", "",
              "## Per fold", "", "| fold | shots | v1 | StatsBomb | baseline | gain | 95% CI |", "|---|---|---|---|---|---|---|"]
     for f in folds:

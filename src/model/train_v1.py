@@ -1,6 +1,6 @@
 """v1 xG: LightGBM on geometry + freeze-frame physics features + context.
 
-Non-penalty shots. Trains on train, early-stops on val, reports on val and
+No penalties and no direct corners (features.modelled). Trains on train, early-stops on val, reports on val and
 test. Three ablations to see where the gain comes from:
   physics_only   logistic recalibration of physics_xg alone (no learning beyond 2 params)
   gbm_no_frame   LightGBM on geometry + context (no player positions)
@@ -27,7 +27,7 @@ from sklearn.linear_model import LogisticRegression
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # src/: so this file also runs on its own
 from model.baseline import scores
-from model.features import context, freeze_frame_features, geometry
+from model.features import context, freeze_frame_features, geometry, modelled
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA, REPORTS, MODELS = ROOT / "data", ROOT / "reports", ROOT / "models"
@@ -58,7 +58,7 @@ def main(phys_file=None):
     tag = "v1b" if phys else "v1"
     shots = pd.read_parquet(DATA / "shots.parquet")
     ff = pd.read_parquet(DATA / "freeze_frames.parquet")
-    df = shots[shots.shot_type != "Penalty"].reset_index(drop=True)
+    df = shots[modelled(shots)].reset_index(drop=True)
     geo, ctx, frm = geometry(df), context(df), freeze_frame_features(df, ff, phys=phys)
     y, split = df.is_goal.values, df.split.values
     tr = split == "train"

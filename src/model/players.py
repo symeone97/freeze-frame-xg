@@ -19,10 +19,14 @@ players are keyed by full name + gender (collisions are very rare).
 Writes reports/players.csv and reports/players.md.
 """
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # src/: so this file also runs on its own
+from model.features import modelled
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA, REPORTS = ROOT / "data", ROOT / "reports"
@@ -57,7 +61,7 @@ def main():
     o = pd.read_parquet(DATA / "oof_v1.parquet")[["shot_id", "p_v1"]]
     pens = s[s.shot_type == "Penalty"].groupby(["player", "gender"]).agg(pens=("shot_id", "size"),
                                                                         pen_goals=("is_goal", "sum"))
-    d = s[s.shot_type != "Penalty"].merge(o, on="shot_id")
+    d = s[modelled(s)].merge(o, on="shot_id")
     d = d.sort_values(["match_date", "match_id", "period", "minute", "second"]).reset_index(drop=True)
     d["key"] = d.player + " | " + d.gender
     keys = d.key.unique()

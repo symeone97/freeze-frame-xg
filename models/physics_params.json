@@ -1,31 +1,31 @@
 {
   "params": {
-    "ball_speed_foot": 28.463064716661727,
-    "ball_speed_head": 15.731343799264614,
-    "gk_react": 0.036453787580725414,
-    "gk_speed": 11.591873767415601,
-    "gk_reach": 1.0005061418437662,
-    "def_radius": 0.878588454569088,
+    "ball_speed_foot": 22.46965894275526,
+    "ball_speed_head": 13.12178693500778,
+    "gk_react": 0.029255122599762873,
+    "gk_speed": 8.824222393966407,
+    "gk_reach": 1.0031465514838422,
+    "def_radius": 0.8002631084670339,
     "def_react": 0.25,
-    "def_speed": 1.2988617200301584,
-    "def_max_extra": 1.0023833436685907,
-    "sigma_t": 0.07680827232719402,
-    "sigma_d": 0.22761519080549347,
-    "aim_corner": 0.0033192279886950387
+    "def_speed": 1.386537144094774,
+    "def_max_extra": 1.0007694767374955,
+    "sigma_t": 0.09587713741302198,
+    "sigma_d": 0.1904192876875327,
+    "aim_corner": 0.00020650871044655607
   },
   "fit": [
     {
       "params": "defaults",
-      "train_log_loss": 0.276662890783773,
-      "val_log_loss": 0.27670371990553716
+      "train_log_loss": 0.2824431083066489,
+      "val_log_loss": 0.2763666258553306
     },
     {
       "params": "fitted",
-      "train_log_loss": 0.2691881228408663,
-      "val_log_loss": 0.27011925735294545
+      "train_log_loss": 0.27780131321122276,
+      "val_log_loss": 0.2699953964684828
     }
   ],
   "n_train": 25000,
-  "evals": 537,
+  "evals": 579,
   "converged": false
 }

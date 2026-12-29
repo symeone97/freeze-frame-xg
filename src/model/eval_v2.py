@@ -18,7 +18,7 @@ from sklearn.calibration import calibration_curve
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # src/: so this file also runs on its own
 from model.baseline import scores
-from model.features import context, freeze_frame_features, geometry
+from model.features import context, freeze_frame_features, geometry, modelled
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA, REPORTS = ROOT / "data", ROOT / "reports"
@@ -46,7 +46,7 @@ def main():
 
     shots = pd.read_parquet(DATA / "shots.parquet")
     ff = pd.read_parquet(DATA / "freeze_frames.parquet")
-    df = shots[shots.shot_type != "Penalty"].reset_index(drop=True)
+    df = shots[modelled(shots)].reset_index(drop=True)
     assert (df.shot_id.values == z["shot_id"]).all(), "row order mismatch between v1 and v2 data"
     m = lgb.Booster(model_file=str(ROOT / "models" / "xg_v1.txt"))
     X = pd.concat([geometry(df), context(df), freeze_frame_features(df, ff)], axis=1)[m.feature_name()]

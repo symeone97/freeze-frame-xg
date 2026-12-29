@@ -41,7 +41,7 @@ MODELS = ("blend", "v1", "v2")
 
 OPTIONS = {
     "body_part": ["Head", "Left Foot", "Other", "Right Foot"],
-    "shot_type": ["Corner", "Free Kick", "Kick Off", "Open Play"],
+    "shot_type": ["Free Kick", "Kick Off", "Open Play"],
     "technique": ["Backheel", "Diving Header", "Half Volley", "Lob", "Normal", "Overhead Kick", "Volley"],
     "play_pattern": [
         "From Corner", "From Counter", "From Free Kick", "From Goal Kick",

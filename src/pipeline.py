@@ -43,6 +43,8 @@ STAGES = [
      "compare v1, v2, blend, StatsBomb xG"),
     ("robustness", ["model/robustness.py"], ["reports/robustness.json", "reports/robustness.md"], True,
      "grouped 5-fold CV of v1 + subgroup breakdown vs StatsBomb (~5 min)"),
+    ("robustness_v2", ["model/robustness_v2.py"], ["reports/robustness_v2.json"], False,
+     "the same 5 folds for v2 and the blend (15 networks: several hours on CPU; finished parts are kept)"),
     ("players", ["model/players.py"], ["reports/players.csv", "reports/players.md"], True,
      "xG per player: goals vs xG, shrunk finishing skill, repeatability"),
     ("pff_extract", ["sources/pff_extract.py"], ["data/pff_shots.parquet", "data/pff_players.parquet"], False,

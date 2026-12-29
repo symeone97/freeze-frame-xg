@@ -13,7 +13,7 @@ Output: data/v2_dataset.npz with
 and a small JSON sidecar with column names, the flip-swap indices and the
 standardisation constants (so the app can rebuild inputs for one shot).
 
-Non-penalty shots only, matching v1.
+No penalties and no direct corners (features.modelled), matching v1.
 """
 import sys
 import json
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # src/: so this file also runs on its own
-from model.features import BOOLEAN, CATEGORICAL, YD, freeze_frame_features, geometry
+from model.features import BOOLEAN, CATEGORICAL, YD, freeze_frame_features, geometry, modelled
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -74,7 +74,7 @@ def standardise(frame: pd.DataFrame, stats=None):
 def main():
     shots = pd.read_parquet(DATA / "shots.parquet")
     ff = pd.read_parquet(DATA / "freeze_frames.parquet")
-    df = shots[shots.shot_type != "Penalty"].reset_index(drop=True)
+    df = shots[modelled(shots)].reset_index(drop=True)
     tr = (df.split == "train").values
 
     pos, role = build_tokens(df, ff)

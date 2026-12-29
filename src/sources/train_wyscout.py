@@ -47,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # src/: so this fi
 from model.baseline import scores
 from model.eval_v2 import bootstrap
 from model.features import (PORTABLE_CTX, PORTABLE_LOC, context, freeze_frame_features, geometry,
-                      portable_context)
+                      modelled, portable_context)
 from model.train_v1 import PARAMS, logit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -91,7 +91,7 @@ def main():
 
     # ---------- Wyscout: train, choose, score in-domain ----------
     wy = pd.read_parquet(DATA / "wyscout" / "shots.parquet")
-    wy = wy[(wy.shot_type != "Penalty") & ~wy.overlaps_statsbomb].reset_index(drop=True)
+    wy = wy[modelled(wy) & ~wy.overlaps_statsbomb].reset_index(drop=True)
     wsplit = split_matches(wy)
     wyy = wy.is_goal.values
     wtr, wva, wte = wsplit == "train", wsplit == "val", wsplit == "test"
@@ -119,7 +119,7 @@ def main():
     # ---------- StatsBomb test set: every model side by side ----------
     shots = pd.read_parquet(DATA / "shots.parquet")
     ff = pd.read_parquet(DATA / "freeze_frames.parquet")
-    df = shots[shots.shot_type != "Penalty"].reset_index(drop=True)
+    df = shots[modelled(shots)].reset_index(drop=True)
     y, split, match = df.is_goal.values, df.split.values, df.match_id.values
     sb = df.statsbomb_xg.values
     tr, va, te = split == "train", split == "val", split == "test"

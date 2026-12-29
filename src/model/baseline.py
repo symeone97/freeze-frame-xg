@@ -21,7 +21,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # src/: so this file also runs on its own
-from model.features import geometry
+from model.features import geometry, modelled
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA, REPORTS = ROOT / "data", ROOT / "reports"
@@ -39,7 +39,7 @@ def main():
     REPORTS.mkdir(exist_ok=True)
     shots = pd.read_parquet(DATA / "shots.parquet")
     pens = shots[shots.shot_type == "Penalty"]
-    df = shots[shots.shot_type != "Penalty"].copy()
+    df = shots[modelled(shots)].copy()
     df = df.join(geometry(df))
 
     train = df[df.split == "train"]

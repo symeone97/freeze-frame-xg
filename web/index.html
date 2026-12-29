@@ -162,7 +162,7 @@
 <div class="tblock">
   <div><span class="lab">Shot</span><b id="tbShot">–</b></div>
   <div><span class="lab">Model</span><b id="tbModel">blend v1 + v2</b></div>
-  <div><span class="lab">Test log loss</span><b id="tbLoss">0.2613</b></div>
+  <div><span class="lab">Test log loss</span><b id="tbLoss">0.2609</b></div>
   <div><span class="lab">Training data</span><b>StatsBomb Open Data</b></div>
 </div>
 
@@ -170,7 +170,7 @@
   <div>
     <strong>Non-commercial research demo.</strong> Models trained on <strong>StatsBomb Open Data</strong>
     (StatsBomb Public Data User Agreement — non-commercial use only). Preset scenarios are synthetic; no raw dataset rows are served.
-    v1 = LightGBM + freeze-frame physics prior; v2 = Set Transformer (3-seed ensemble); Blend = log-odds average (test log loss 0.2613 vs StatsBomb xG 0.2671 on 14,805 unseen shots).
+    v1 = LightGBM + freeze-frame physics prior; v2 = Set Transformer (3-seed ensemble); Blend = log-odds average (test log loss 0.2609 vs StatsBomb xG 0.2661 on 14,800 unseen shots).
   </div>
   <div class="sb-brand">
     <span class="mono" style="font-size:11px">Data credit:</span>
@@ -189,7 +189,7 @@ let state = { shooter: { x: 106, y: 34 }, players: [] };
 let ctx = {};
 let heatOn = false, heatData = null, lastPred = null;
 let model = "blend";
-const TEST_LOGLOSS = { blend: "0.2613", v1: "0.2628", v2: "0.2617" };
+const TEST_LOGLOSS = { blend: "0.2609", v1: "0.2625", v2: "0.2611" };
 
 const ASSISTS = {
   "None": { has_assist: false, assist_height: null },

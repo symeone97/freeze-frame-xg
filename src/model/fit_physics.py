@@ -21,7 +21,7 @@ from scipy.optimize import minimize
 from sklearn.linear_model import LogisticRegression
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # src/: so this file also runs on its own
-from model.features import DEFAULT_PHYS, YD, _frame_chunk, _pad_frames, ball_speeds
+from model.features import DEFAULT_PHYS, YD, _frame_chunk, _pad_frames, ball_speeds, modelled
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -71,7 +71,7 @@ def recal_logloss(z, y, model=None):
 def main(n_train=25000, max_iter=400):
     shots = pd.read_parquet(DATA / "shots.parquet")
     ff = pd.read_parquet(DATA / "freeze_frames.parquet")
-    df = shots[(shots.shot_type != "Penalty") & shots.shot_id.isin(ff.shot_id)]
+    df = shots[modelled(shots) & shots.shot_id.isin(ff.shot_id)]
     tr = df[df.split == "train"].sample(n_train, random_state=0)
     va = df[df.split == "val"]
     P_tr, P_va = Problem(tr, ff), Problem(va, ff)

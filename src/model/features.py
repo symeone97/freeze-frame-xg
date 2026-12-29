@@ -196,6 +196,20 @@ def freeze_frame_features(shots: pd.DataFrame, ff: pd.DataFrame, chunk: int = 50
     return out
 
 
+# Shot types no model is trained or scored on (one rule for every script).
+#   Penalty  its own situation, constant conversion rate.
+#   Corner   a shot taken straight from a corner kick. StatsBomb logs one almost only when it
+#            goes in or the keeper has to touch it (33 shots, 18 goals); the thousands of corners
+#            that cross the area are passes. So the label says "this was on target": knowledge from
+#            after the shot, worth ~45% P(goal) from the corner flag. Reported in reports/corner_effect.json.
+EXCLUDED_SHOT_TYPES = ("Penalty", "Corner")
+
+
+def modelled(shots: pd.DataFrame) -> pd.Series:
+    """Rows the xG models cover (see EXCLUDED_SHOT_TYPES)."""
+    return ~shots.shot_type.isin(EXCLUDED_SHOT_TYPES)
+
+
 CATEGORICAL = ["body_part", "shot_type", "technique", "play_pattern", "assist_type", "assist_height", "gender"]
 BOOLEAN = ["first_time", "one_on_one", "open_goal", "follows_dribble", "aerial_won", "under_pressure",
            "has_assist", "assist_cross", "assist_through_ball", "assist_cut_back"]
