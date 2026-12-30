@@ -3,7 +3,7 @@
 An open-research expected-goals (xG) engine that predicts `P(goal)` from shot geometry,
 every visible player's position at the moment of the shot (freeze frames), and shot context.
 
-- **Preprint / Technical Paper (DOI):** https://doi.org/10.5281/zenodo.25487798
+- **Preprint / Technical Paper (Version 2, corrected; DOI):** https://doi.org/10.5281/zenodo.25786769
 - **Interactive What-If Demo (non-commercial):** https://huggingface.co/spaces/asymeonidis/freeze-frame-xg-whatif
 
 > **Correction (December 2026).** The first release included 33 shots taken straight from a corner kick. StatsBomb logs those almost only when they go in or the keeper touches them (18 of 33 were goals), so the shot type gave the result away. They are now excluded and every model was retrained. The Blend's gain over StatsBomb xG goes from +0.0058 to +0.0051 log loss, and **the +0.0091 gain on corners in Version 1 of the preprint is withdrawn**. Details: `reports/corner_effect.json`.
